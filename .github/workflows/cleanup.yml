@@ -1,0 +1,18 @@
+name: cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  delete-public-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to delete the public cv package (GITHUB_TOKEN)
+        run: |
+          code=$(curl -s -o /tmp/resp -w '%{http_code}' -X DELETE             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}"             -H "Accept: application/vnd.github+json"             https://api.github.com/users/Badrmoh/packages/container/cv)
+          echo "HTTP $code"
+          cat /tmp/resp

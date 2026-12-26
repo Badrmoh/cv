@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: Badr Ibrahim
+  headline: "DevOps Manager | Operations, Kubernetes, GitOps & Infrastructure"
+  location: "Bonn, Germany"
+  email: contact@badribrahim.com
+  social_networks:
+    - network: LinkedIn
+      username: badrmoh91
+    - network: GitHub
+      username: Badrmoh
+  sections:
+    Summary:
+      - "DevOps Manager focused on automation and operations, with 6+ years of full-time experience (8 years including working-student roles) across Kubernetes, GitOps, CI/CD and production operations. Introduced RKE2 and GitOps at PROUNIX, led a migration to a NixOS-based cloud provider, and design and orchestrate MCP servers on Kubernetes for AI-agent self-service operations. M.Sc. in Communication Systems and Networks. Based in Bonn, Germany — available to work remotely from Germany."
+    Experience:
+      - company: PROUNIX
+        position: DevOps Manager
+        start_date: 2023-03
+        end_date: present
+        location: "Bonn, Germany"
+        highlights:
+          - "**Kubernetes & GitOps:** Introduced Kubernetes (RKE2) and GitOps (Argo CD, FluxCD, Helm) to modernize internal systems."
+          - "**CI/CD:** Led the Jenkins-to-GitLab CI migration for a multi-instance architecture; optimized DAG pipelines with GitLab Components/Steps and parallelized test runs on Kubernetes runners."
+          - "**Cloud migration:** Led the migration to a NixOS-based cloud provider and built automated PostgreSQL PITR for missing managed DB services."
+          - "**Customer support & architecture:** Direct technical support for customers, especially on-premises deployments; designed SaaS and on-premises deployment architectures."
+          - "**Provisioning:** Automated customer instance provisioning with Ansible and HashiCorp Vault — from over a week to under an hour."
+          - "**Internal platforms & self-service:** Own operations and deployment automation for internal platforms; replaced static AWS with on-premises container-based dev environments, plus production-like reservation-based instances for development work."
+          - "**AI infrastructure:** In the company's AI task force, develop Kubernetes-orchestrated MCP servers, run the AI observability platform and configure a GDPR-compliant LLM gateway; hands-on with local LLM serving via Ollama, LM Studio and MLX."
+          - "**Observability:** Built OpenSearch, Prometheus, Grafana and OpenTelemetry pipelines for production SaaS."
+      - company: PROUNIX
+        position: DevOps Engineer
+        start_date: 2020-02
+        end_date: 2023-03
+        location: "Bonn, Germany"
+        highlights:
+          - "Built and scaled system landscapes and CI/CD pipelines; troubleshooting and RCA for critical customer systems."
+      - company: kauz.ai (Kauz GmbH)
+        position: DevOps Engineer (Working Student)
+        start_date: 2019-04
+        end_date: 2020-01
+        location: "Düsseldorf, Germany"
+        highlights:
+          - "Built redundant HAProxy failover architectures; master's thesis on the software release management process."
+      - company: Recogizer GmbH
+        position: Junior DevOps Engineer (Working Student)
+        start_date: 2018-05
+        end_date: 2019-04
+        location: "Bonn, Germany"
+        highlights:
+          - "Automated mitigation of MITM risks in CI pipelines using dynamic secrets (HashiCorp Vault), GitLab CI, Puppet and Foreman."
+    Education:
+      - institution: TH Köln
+        degree: M.Sc.
+        area: Communication Systems and Networks
+        start_date: 2017-03
+        end_date: 2020-02
+        location: "Cologne, Germany"
+        highlights:
+          - "Coursework: IP networks, next-generation networks, multimedia communication, service management, IT security."
+      - institution: Assiut University
+        degree: B.Sc.
+        area: Electronics and Communications Engineering
+        start_date: 2009
+        end_date: 2014
+        location: "Assiut, Egypt"
+        highlights:
+          - "Final grade 77.56% — Very Good with honors; Assiut Robocon team (2010–2012)."
+    Skills:
+      - label: Infrastructure & Automation
+        details: NixOS, Ansible, Terraform, HashiCorp Vault, Puppet
+      - label: Containers & Orchestration
+        details: Kubernetes (RKE2, Rancher), Docker, Podman, Helm, FluxCD, Argo CD, LXC
+      - label: CI/CD
+        details: "GitLab CI (Components, Steps, DAG), Jenkins, GitHub Actions, GitLab Runner, Docker Buildx, Git"
+      - label: Observability
+        details: OpenSearch, Prometheus, Grafana, OpenTelemetry, Fluentd, Logstash, Data Prepper, Sentry
+      - label: Linux & Security
+        details: "Linux administration, TCP/IP networking, IT security fundamentals"
+      - label: Development & AI
+        details: "Python, FastAPI, Pydantic AI, FastMCP, MCP, RAG, Chroma, Docling, Ollama, LM Studio, MLX, MLflow, DVC, RAGAS, Langfuse"
+      - label: Languages
+        details: "English (full professional, IELTS), German (professional), Arabic (native)"
+      - label: Certifications
+        details: "[The MLOps Practitioner Course — MLOps MENA Academy (Oct 2026)](https://academy.mlopsmena.com/en/certificates/MLOPS-01-2026-00070), Udacity Cloud Native App Architecture (2021), Huawei HCIA BigData (2021)"
+design:
+  theme: engineeringresumes
+  page:
+    size: a4
+    top_margin: 0.45in
+    bottom_margin: 0.45in
+    left_margin: 0.5in
+    right_margin: 0.5in
+  typography:
+    font_size:
+      body: 9.6pt
+      connections: 9.5pt
+    line_spacing: 0.55em
+  header:
+    connections:
+      phone_number_format: international
+      space_between_connections: 0.25cm
+  sections:
+    show_time_spans_in: []
+    space_between_regular_entries: 0.85em
+    space_between_text_based_entries: 0.2em
+  section_titles:
+    space_above: 0.3cm
+    space_below: 0.2cm
+  entries:
+    summary:
+      space_above: 0.04cm
+    highlights:
+      space_above: 0.04cm
+      space_between_items: 0.03cm

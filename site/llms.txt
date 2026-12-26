@@ -1,0 +1,12 @@
+# Badr Ibrahim — CV
+
+> DevOps Manager in Bonn, Germany — operations, Kubernetes, GitOps, automation, CI/CD and AI infrastructure.
+
+Public CV (phone number omitted): https://badrmoh.github.io/cv/
+PDF: https://badrmoh.github.io/cv/Badr_Ibrahim_CV.pdf
+Markdown: https://badrmoh.github.io/cv/cv.md
+Source (RenderCV): https://github.com/Badrmoh/cv
+
+Contact: contact@badribrahim.com
+LinkedIn: https://www.linkedin.com/in/badrmoh91/
+GitHub: https://github.com/Badrmoh

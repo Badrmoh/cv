@@ -1,0 +1,4 @@
+build/
+_site/
+rendercv_output/
+__pycache__/

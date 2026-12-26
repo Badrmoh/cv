@@ -2,7 +2,8 @@
 """Render the CV with RenderCV.
 
 Modes:
-  public  renders without the phone number -> safe to publish on GitHub Pages
+  public  renders without the phone number -> markdown only, for GitHub Pages
+          (the PDF is never published publicly)
   full    injects the phone number from the CV_PHONE environment variable
           (a GitHub Actions secret) -> the PDF is pushed to GHCR as a private
           OCI artifact
@@ -21,7 +22,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "cv.yaml"
-OUTPUT_FILES = ("Badr_Ibrahim_CV.pdf", "Badr_Ibrahim_CV.md")
+OUTPUT_FILES = {
+    "public": ("Badr_Ibrahim_CV.md",),
+    "full": ("Badr_Ibrahim_CV.pdf", "Badr_Ibrahim_CV.md"),
+}
 
 
 def main() -> int:
@@ -57,12 +61,12 @@ def main() -> int:
         )
 
         rendered = tmp_path / "rendercv"
-        for name in OUTPUT_FILES:
+        for name in OUTPUT_FILES[args.mode]:
             src = rendered / name
             if src.exists():
                 shutil.copy2(src, out / name)
 
-    missing = [n for n in OUTPUT_FILES if not (out / n).exists()]
+    missing = [n for n in OUTPUT_FILES[args.mode] if not (out / n).exists()]
     if missing:
         sys.exit(f"RenderCV did not produce: {', '.join(missing)}")
 

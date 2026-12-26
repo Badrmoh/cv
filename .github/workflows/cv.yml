@@ -13,7 +13,7 @@ jobs:
     name: Public CV -> GitHub Pages
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     environment:
@@ -29,17 +29,27 @@ jobs:
           python-version: "3.12"
 
       - name: Install RenderCV
-        run: pip install --quiet "rendercv[full]==2.8" pyyaml
+        run: pip install --quiet "rendercv[full]==2.8" pyyaml markdown
 
-      - name: Render public CV (phone number stripped)
+      - name: Render public CV (phone number stripped, markdown only)
         run: python scripts/build_cv.py --mode public --out build/public
 
-      - name: Assemble GitHub Pages site
+      - name: Update README.md with the rendered CV text
+        run: |
+          python scripts/build_site.py build/public/Badr_Ibrahim_CV.md --md-out README.md
+          if ! git diff --quiet -- README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Update README from cv.yaml [skip ci]"
+            git push
+          fi
+
+      - name: Build GitHub Pages site
         run: |
           mkdir -p _site
-          cp -a site/. _site/
-          cp build/public/Badr_Ibrahim_CV.pdf _site/
-          cp build/public/Badr_Ibrahim_CV.md _site/cv.md
+          cp site/llms.txt site/.nojekyll _site/
+          python scripts/build_site.py build/public/Badr_Ibrahim_CV.md --out _site/index.html --md-out _site/cv.md
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

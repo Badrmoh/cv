@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install RenderCV
-        run: pip install --quiet "rendercv==2.8" pyyaml
+        run: pip install --quiet "rendercv[full]==2.8" pyyaml
 
       - name: Render public CV (phone number stripped)
         run: python scripts/build_cv.py --mode public --out build/public
@@ -68,7 +68,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install RenderCV
-        run: pip install --quiet "rendercv==2.8" pyyaml
+        run: pip install --quiet "rendercv[full]==2.8" pyyaml
 
       - name: Render full CV (phone number injected from CV_PHONE secret)
         if: env.CV_PHONE != ''
